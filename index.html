@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>결혼식 당일 타임테이블</title>
+<meta name="claude:search" content="결혼식 당일 타임테이블과 시간별 할 일 체크리스트. 처음에 예식 시각, 예식 간격, 헤어·메이크업 장소, 이동 시간을 단계별로 고르면 일어날 시각부터 웨딩홀을 나설 때까지 시간을 거꾸로 계산하고, 칸마다 할 일을 적고 체크할 수 있다. 짙은 와인색 머리띠와 흰 바탕의 세로 타임라인.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141215);--ink:light-dark(#1b1a1f,#f1eef0);--mute:light-dark(#6b6870,#a8a3ab);--line:light-dark(#ebe7ea,#2b282d);--card:light-dark(#f7f4f6,#1d1a1e);--wine:#7d1835;--wine2:light-dark(#7d1835,#e0809b);--rose:light-dark(#f6e4ea,#3a1a25);--blue:light-dark(#e3e9f5,#1c2433);--blueink:light-dark(#2b4a86,#9db6e6);--both:light-dark(#ece9ef,#2a272c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--wine2);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--wine);color:#fff;padding:36px 0 28px}
+.hero .date{font-weight:500;opacity:.85;font-size:15px}
+.hero h1{font-size:clamp(32px,7vw,48px);line-height:1.08;margin:6px 0 12px;font-weight:900}
+.hero .wake{font-size:18px;font-weight:700}
+.hero .wake b{font-size:22px}
+.prog{margin-top:18px;display:flex;align-items:center;gap:12px;font-size:14px}
+.bar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.22);overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;width:0}
+.sync{margin-top:8px;font-size:13px;opacity:.8}
+#bReset{display:none!important}
+body.ro .add,body.ro .del,body.ro .rowacts,body.ro .newstep,body.ro #bSet,body.ro #bReset{display:none!important}
+body.ro .tm{cursor:default}body.ro .todo input:disabled{opacity:1;cursor:default}
+.lock{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.lock input{font-size:16px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;min-height:44px;width:140px}.lock input::placeholder{color:rgba(255,255,255,.7)}
+.hero .acts{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.hero .acts button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:10px 14px;min-height:44px;font-size:14px;font-weight:500}
+.hero .acts button:hover{background:rgba(255,255,255,.24)}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="date" id="hDate">2026년 12월 20일 · 서울 천호</div>
+    <h1 id="hTitle">형섭 · 진선<br>결혼식 당일</h1>
+    <div class="wake" id="hWake"></div>
+    <div class="prog"><div class="bar"><i id="pBar"></i></div><span id="pTxt"></span></div>
+    <div class="sync" id="sync" role="status"></div>
+    <div class="acts">
+      <button id="bSet">시간 다시 입력하기</button>
+      <button id="bCopy">글로 복사하기</button>
+      <button id="bReset">처음 상태로 되돌리기</button>
+      <button id="bLock">수정하기</button>
+    </div>
+    <form class="lock" id="lockF" hidden><input id="lockI" type="password" inputmode="numeric" placeholder="수정 비밀번호" aria-label="수정 비밀번호"><button class="mini" style="color:#fff;border-color:rgba(255,255,255,.4)">확인</button></form>
+  </div>
+</header>
+
+<style>
+body.wz-on .hero,body.wz-on .tl{display:none}
+body:not(.wz-on) #wz{display:none}
+#wz{min-height:100vh;min-height:100dvh}
+.wz-in{max-width:520px;margin:0 auto;padding:22px 18px 40px}
+.intro{background:var(--wine);color:#fff;min-height:100vh;min-height:100dvh;display:flex;align-items:center}
+.intro .wz-in{width:100%}
+.intro .q{font-size:16px;font-weight:700;opacity:.9;margin:0}
+.intro h1{font-size:clamp(38px,10vw,54px);line-height:1.08;font-weight:900;margin:10px 0 18px}
+.intro p{opacity:.88;margin:0 0 28px}
+.intro .start{width:100%;display:flex;justify-content:space-between;align-items:center;background:#fff;color:var(--wine);border:0;border-radius:14px;padding:18px 20px;font-size:17px;font-weight:700;min-height:60px}
+.intro .start span{font-size:14px;font-weight:500;opacity:.75}
+.intro small{display:block;margin-top:14px;font-size:13px;opacity:.75}
+.wz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.wz-top button{background:none;border:0;padding:0;min-height:44px;font-size:15px;color:var(--mute);text-decoration:underline}
+.wz-top span{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.wz h2{font-size:clamp(30px,8vw,40px);line-height:1.12;font-weight:900;margin:0 0 8px}
+.wz .lead{color:var(--mute);margin:0 0 22px;font-size:15px}
+.box{background:var(--card);border-radius:16px;padding:18px;margin-bottom:12px}
+.box h3{font-size:16px;margin:0 0 10px}
+.box p{font-size:13px;color:var(--mute);margin:10px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.box select,.box input[type=date]{width:100%;font-size:17px;font-weight:700;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);min-height:50px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:56px;min-height:48px;border:1px solid var(--line);background:var(--bg);border-radius:12px;font-size:15px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pv{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:14px}
+.pv b{font-size:20px;font-variant-numeric:tabular-nums}
+.stp{display:flex;align-items:center;gap:10px;margin-top:6px}
+.stp button{width:48px;height:48px;border:1px solid var(--line);background:var(--bg);border-radius:12px;font-size:22px;font-weight:700}
+.stp input{width:80px;text-align:center;font-size:20px;font-weight:700;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg);min-height:48px}
+.stp + .lbl{margin-top:16px}
+.lbl{font-size:15px;font-weight:700;margin:12px 0 0}
+.next{width:100%;margin-top:14px;background:var(--ink);color:var(--bg);border:0;border-radius:14px;min-height:56px;font-size:17px;font-weight:700}
+.next:disabled{opacity:.35;cursor:default}
+.ghost{width:100%;margin-top:10px;background:none;border:1px solid var(--line);border-radius:14px;min-height:52px;font-size:15px;font-weight:700}
+.hint{text-align:center;font-size:13px;color:var(--mute);margin:8px 0 0}
+</style>
+<section id="wz" aria-live="polite"></section>
+
+<style>
+.tl{padding:26px 0 40px}
+.temp{font-size:13px;color:var(--mute);margin:0 0 14px}
+.row{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tm{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;background:none;border:0;padding:0;text-align:left;align-self:start;min-height:44px;line-height:1.2}
+.tm.man{color:var(--wine2)}
+.tm.pre{font-size:18px;color:var(--wine2)}
+.tm small{display:block;font-size:12px;font-weight:500;color:var(--mute)}
+.tm input{width:84px;font-size:16px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+.c-신부{background:var(--rose);color:var(--wine2)}.c-신랑{background:var(--blue);color:var(--blueink)}.c-함께{background:var(--both);color:var(--ink)}
+.ti{font-size:18px;font-weight:700;margin:0}
+.sub{color:var(--mute);font-size:14px;margin:2px 0 10px}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:flex;align-items:flex-start;gap:10px;padding:4px 0}
+.todo input[type=checkbox]{width:20px;height:20px;margin:3px 0 0;accent-color:var(--wine);flex:none}
+.todo .tx{flex:1;font-size:15px;outline:0;border-radius:4px;padding:0 2px}
+.todo .tx:focus{background:var(--card)}
+.todo li.done .tx{color:var(--mute);text-decoration:line-through}
+.todo .del{background:none;border:0;color:var(--mute);font-size:18px;width:32px;height:28px;flex:none;border-radius:6px}
+.todo .del:hover{background:var(--card);color:var(--ink)}
+.add{display:flex;gap:8px;margin-top:8px}
+.add input{flex:1;font-size:16px;padding:9px 12px;border:1px dashed var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+.add button,.mini{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 14px;min-height:44px;font-size:14px;font-weight:500}
+.rowacts{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.mini{min-height:36px;font-size:13px;color:var(--mute);background:none}
+.newstep{margin-top:26px;background:var(--card);border-radius:14px;padding:18px}
+.newstep h2{font-size:18px;margin:0 0 12px}
+.ns{display:grid;grid-template-columns:110px 110px minmax(0,1fr) auto;gap:8px}
+.ns input,.ns select{font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px;width:100%}
+.ns button{background:var(--wine);color:#fff;border:0;border-radius:10px;padding:0 16px;min-height:44px;font-weight:700}
+@media(max-width:560px){.row{grid-template-columns:68px minmax(0,1fr);gap:10px}.tm{font-size:19px}.ns{grid-template-columns:1fr 1fr}.ns input[type=text],.ns button{grid-column:1/-1}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+</style>
+<main class="tl">
+  <div class="wrap">
+    <p class="temp">칸의 시각을 누르면 그 칸만 따로 고칠 수 있어요. 적은 내용은 이 브라우저에만 저장돼요.</p>
+    <div id="list"></div>
+    <div class="newstep">
+      <h2>칸 추가하기</h2>
+      <div class="ns">
+        <input type="time" id="nT" aria-label="시각" step="300">
+        <select id="nW" aria-label="누가"><option>함께</option><option>신부</option><option>신랑</option></select>
+        <input type="text" id="nTi" placeholder="예: 폐백, 2부 드레스 갈아입기" aria-label="칸 이름">
+        <button id="nAdd">추가</button>
+      </div>
+    </div>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+{
+const SEED={"c": "12:30", "custom": [], "date": "2026-12-20", "gap": 90, "man": {}, "place": "shop", "setup": true, "t1": 45, "t2": 45, "todos": {"banquet": [{"d": false, "t": "2부 옷으로 갈아입기"}, {"d": false, "t": "부모님과 같이 테이블 한 바퀴 돌기"}, {"d": false, "t": "먼저 가시는 하객분들께 인사하기"}], "bride": [{"d": true, "t": "헬퍼 이모님 만날 시각·장소 확인"}, {"d": false, "t": "드레스 입기 전에 화장실 다녀오기"}], "ceremony": [{"d": false, "t": "혼인서약서 챙기기"}, {"d": false, "t": "바닥 말고 앞을 보고 천천히 걷기"}], "gHall": [{"d": false, "t": "예식장 도우미에게 포토테이블 가방 (검정색 큰 거) 전달"}, {"d": false, "t": "각 축의대에 식권 125장씩 전달 (파랑 위글위글 안) — 온메리지: 신부측 / 메리쥬빌레: 신랑측"}, {"d": false, "t": "신부대기실에 파랑 위글위글 가방 전달"}, {"d": false, "t": "반지 케이스 라비니움 업체에 전달 (확인되면)"}], "greet": [{"d": false, "t": "부모님과 같이 서기"}, {"d": false, "t": "양가 가족 식권 전달 (갈색 핸드백 안)"}, {"d": false, "t": "축의대·식권 준비됐는지 보기"}], "groom": [{"d": false, "t": "셔츠·넥타이 확인"}, {"d": false, "t": "니플패치 붙이기"}, {"d": false, "t": "예복은 신부 드레스 입을 때 같이 입기"}], "groomWait": [{"d": false, "t": "부케 수령 확인"}, {"d": false, "t": "사회자, 아이폰스냅, dvd 스냅  작가에게 도착 시간 공유"}, {"d": false, "t": "차 번호 웨딩홀에 공유"}], "hallArr": [{"d": false, "t": "신부대기실 위치 확인"}, {"d": false, "t": "혼인서약서, 액자 사진, 포토테이블 도우미팀에게 전달"}, {"d": false, "t": "반지 들고 있을 사람 정하기 - 시헌이한테 전달하기"}, {"d": false, "t": "락커에 짐들 넣어두기 - 0000"}], "leave": [{"d": false, "t": "휴대폰 충전기·보조배터리 챙기기"}, {"d": false, "t": "파란색 위글 위글 가방(진선이 웨딩 슈즈, 예원이 줄 캠코더, 신랑신부 식권, 진선이 니플 패치)"}, {"d": false, "t": "검정색 액자 가방 (큰 액자, 혼인서약서, 청첩장)"}, {"d": false, "t": "진선이 갈색 핸드백 (톤업크림, 렌즈, 직계가족 식권, 개인 화장품, 이클립스, 인데놀, 귀걸이, 액상 청심환, 보조배터리)"}, {"d": false, "t": "형섭 옷 넣을 가방"}, {"d": false, "t": "정장, 넥타이, 구두"}, {"d": false, "t": "웨딩밴드"}, {"d": false, "t": "형섭 립밤, 눈물약"}, {"d": false, "t": "형섭 니플패치"}, {"d": false, "t": "현금 챙기기(헬퍼이모)"}], "out": [{"d": false, "t": "본식 종료 후 축의금 가방·액자 회수 → 자람 누나 쀼 담당"}, {"d": false, "t": "꽃·짐·대여 물품 챙기기"}, {"d": true, "t": "끝나고 머리 감을 미용실 예약해 두기"}], "pack1": [{"d": false, "t": "웨딩밴드·티파니앤코 반지 케이스 → 예물교환 진행 o, 라비니움 업체에 전달하면 되는지 확인"}, {"d": false, "t": "헬퍼 이모님 드릴 현금 봉투"}, {"d": false, "t": "빨대+생수"}, {"d": false, "t": "액상 청심환"}, {"d": false, "t": "인공눈물"}, {"d": false, "t": "보조배터리"}, {"d": true, "t": "개인 화장품 (새 팩트, 헤라 립)"}, {"d": true, "t": "양가 가족용 식권 (각 10~20장)"}, {"d": true, "t": "청첩장"}, {"d": true, "t": "흰둥이 파우치: 손거울, 귀걸이, 이클립스, 인데놀, 렌즈, 구강 스프레이"}], "pack2": [{"d": true, "t": "혼인서약서"}, {"d": true, "t": "큰 액자"}, {"d": true, "t": "포토테이블 인화한 사진들 (플래너님)"}], "pack3": [{"d": false, "t": "속바지"}, {"d": true, "t": "⭐️ 식권도장, 전체 식권 → 신랑이 축의대에 각각 125장씩 전달"}, {"d": true, "t": "바디 톤업크림"}, {"d": true, "t": "누브라"}, {"d": true, "t": "혼인서약서, 웨딩홀 계약서, 아이폰 스냅 계약서 등"}, {"d": true, "t": "갈아입을 편한 옷"}, {"d": true, "t": "웨딩슈즈"}, {"d": true, "t": "니플패치"}], "pack4": [{"d": false, "t": "예복 정장 세트"}, {"d": false, "t": "셔츠"}, {"d": false, "t": "넥타이"}, {"d": false, "t": "구두"}, {"d": false, "t": "긴 검정 양말"}, {"d": false, "t": "갈아입을 편한 옷·편한 신발"}], "pay": [{"d": false, "t": "축의대 (온메리지) · 잔금 300,000원 · 국민은행 039001-04-347685 · 예금주 김보성(오앤 프로모션) · 배정 매니저 정상안, 구준 · 010-2720-0742"}, {"d": false, "t": "아이폰 스냅 (메아로사) · 잔금 300,000원 · 카카오뱅크 3333-19-8324361 · 예금주 한세희(메아로사스냅)"}, {"d": false, "t": "사회자 · 잔금 190,000원 · 신한은행 110407337675 · 예금주 김영신 - 010-3086-3058"}, {"d": false, "t": "헬퍼 이모님 · 현금 봉투 · 금액 미정 (봉투는 신부대기실 가방 안)"}, {"d": false, "t": "축가자 · 30만 원 · 이체 (계좌 확인 필요) - 식 끝나고 이체"}, {"d": false, "t": "웨딩홀 (1층 리추얼홀) · 잔금 26,250,000원 (총 29,250,000 − 계약금 3,000,000, 보증 250명 기준) · 대인 250명 넘으면 1명당 +81,000원 · 소인 1명당 +45,000원 · 결제 방법은 홀에 확인"}], "photo": [{"d": false, "t": "가족에게 10분 일찍 모이라고 말해 두기"}, {"d": false, "t": "친구 단체 사진 부를 사람 정하기"}], "preTodo": [{"d": true, "t": "계약서 식대, 대관료 잔액 사진 찍기"}, {"d": false, "t": "신랑·신부 옷가방 각각 분리해서 싸기"}, {"d": false, "t": "약국에서 액상 청심환 구매"}, {"d": false, "t": "헬퍼비 현금 봉투 준비"}, {"d": true, "t": "양가 가족 인원수+여분 식권 별도 분리"}, {"d": true, "t": "식권 미리 도장 찍기"}, {"d": true, "t": "양가 가족에게 락커 비밀번호 미리 공지"}, {"d": true, "t": "웨딩포스터 출력"}, {"d": true, "t": "혼인서약서 글씨 크게 해서 출력"}], "rehearsal": [{"d": false, "t": "입장 순서·걸음 속도 맞추기"}, {"d": false, "t": "반지 교환·서약 낭독 순서 확인"}, {"d": false, "t": "사회자와 큐 사인 확인"}], "room": [{"d": false, "t": "꼭 같이 찍을 친구들 일찍 오라고 하기"}, {"d": false, "t": "스냅 작가에게 꼭 찍을 컷 알려 주기"}], "shopArr": [{"d": false, "t": "정장, 넥타이, 구두 챙겨서 올라가기"}, {"d": false, "t": "화장실 가기"}, {"d": false, "t": "갈색 가방 들고 올라가기"}, {"d": false, "t": "형섭 옷 넣을 가방 챙기기"}], "shopOut": [{"d": false, "t": "부케 챙기기"}, {"d": false, "t": "갈색 가방 챙기기"}, {"d": false, "t": "웨딩홀에 도착 예정 시각 알리고 -> 본식 작가가 나와있는지 알아보기"}, {"d": false, "t": "형섭 옷 넣은 가방 챙기기"}, {"d": false, "t": "부모님 도착해 가는지 연락하기"}], "wake": [{"d": false, "t": "머리감기 (샴푸만, 린스 x)"}, {"d": false, "t": "형섭, 진선 렌즈 새로 끼기"}, {"d": false, "t": "막 입는 셔츠·바지에 운동화 신고 가기"}, {"d": false, "t": "형섭 긴 정장양말 신기"}]}, "ts": 1797165369471};
+const PASS='1220';
+let canEdit=false;try{canEdit=localStorage.getItem('wtt-edit')==='1'}catch(e){}
+const KEY='wedding-tt-v1';
+const STEPS=[
+ {id:'preTodo',pre:1,w:'함께',t:'본식 전 해야 할 일',sub:s=>'전날까지 끝내기',todo:['계약서 식대, 대관료 잔액 사진 찍기','신랑·신부 옷가방 각각 분리해서 싸기','약국에서 액상 청심환 구매','헬퍼비 현금 봉투 준비','양가 가족 인원수+여분 식권 별도 분리','식권 미리 도장 찍기','양가 가족에게 락커 비밀번호 미리 공지','웨딩포스터 출력','혼인서약서 글씨 크게 해서 출력']},
+ {id:'pack1',pre:2,w:'신부',t:'① 신부대기실 가방 (갈색 낫띵리튼)',sub:s=>'신랑·신부 휴대폰이 모두 들어가는 크기',todo:['웨딩밴드·티파니앤코 반지 케이스 → 예물교환 진행 o, 라비니움 업체에 전달하면 되는지 확인','헬퍼 이모님 드릴 현금 봉투','비상용 현금 (1만 원권)','빨대+생수','액상 청심환','인공눈물','보조배터리','개인 화장품 (새 팩트, 헤라 립)','양가 가족용 식권 (각 10~20장)','청첩장','흰둥이 파우치: 손거울, 귀걸이, 이클립스, 인데놀, 렌즈, 구강 스프레이']},
+ {id:'pack2',pre:3,w:'함께',t:'② 포토테이블 가방 (검정색 큰 가방)',sub:s=>'도착하면 바로 예식 도우미 팀에 전달',todo:['혼인서약서','큰 액자','포토테이블 인화한 사진들 (플래너님)']},
+ {id:'pack3',pre:4,w:'신부',t:'③ 신부 옷가방 (파랑 위글위글)',sub:s=>'',todo:['속바지','⭐️ 식권도장, 전체 식권 → 신랑이 축의대에 각각 125장씩 전달','바디 톤업크림','누브라','혼인서약서, 웨딩홀 계약서, 아이폰 스냅 계약서 등','갈아입을 편한 옷','웨딩슈즈','니플패치']},
+ {id:'pack4',pre:5,w:'신랑',t:'④ 신랑 옷가방',sub:s=>'',todo:['예복 정장 세트','셔츠','넥타이','구두','긴 검정 양말','갈아입을 편한 옷·편한 신발']},
+ {id:'pay',pre:0.5,lab:'당일',w:'함께',t:'💸 본식 당일 잔금 결제 리스트',sub:s=>'누구에게 · 얼마 · 어디로',todo:['축의대 (온메리지) · 잔금 300,000원 · 국민은행 039001-04-347685 · 예금주 김보성(오앤 프로모션) · 배정 매니저 정상안, 구준 · 010-2720-0742','아이폰 스냅 (메아로사) · 잔금 300,000원 · 카카오뱅크 3333-19-8324361 · 예금주 한세희(메아로사스냅)','사회자 · 잔금 190,000원 · 신한은행 110407337675 · 예금주 김영신','헬퍼 이모님 · 현금 봉투 · 금액 미정 (봉투는 신부대기실 가방 안)','축가자 · 30만 원 · 이체 (계좌 확인 필요)','웨딩홀 · 식대·대관료 잔액 · 금액 미정 (계약서 기준 정산 더블 체크)']},
+ {id:'wake',w:'함께',t:'일어나기',sub:s=>'집에서 출발 70분 전',todo:['머리감기 (샴푸만, 린스 x)','막 입는 셔츠·치마에 운동화 신고 가기','든든하게 아침 먹기 (끝날 때까지 먹을 틈이 거의 없어요)','신랑 면도하기']},
+ {id:'leave',w:'함께',t:'집에서 출발',sub:s=>s.place=='shop'?`헤메샵까지 ${s.t1}분`:`웨딩홀까지 ${s.t1}분`,todo:['전날 싸 둔 짐 확인 (예복·구두·반지·혼인서약서)','휴대폰 충전기·보조배터리 챙기기','부모님께 출발했다고 연락하기']},
+ {id:'shopArr',w:'함께',t:'헤메샵 도착',sub:s=>'헤어·메이크업 시작 10분 전',show:s=>s.place=='shop',todo:['화장실 먼저 다녀오기','물·간식 꺼내 두기']},
+ {id:'bride',w:'신부',t:'헤어·메이크업·드레스',sub:s=>'3시간',todo:['헬퍼 이모님 만날 시각·장소 확인','베일·액세서리·이어링 확인','드레스 입기 전에 화장실 다녀오기']},
+ {id:'groom',w:'신랑',t:'신랑 헤어·메이크업',sub:s=>'보통 1시간 안에 끝나요',todo:['셔츠·넥타이·행커치프 확인','니플패치 붙이기','예복은 신부 드레스 입을 때 같이 입기']},
+ {id:'groomWait',w:'신랑',t:'기다리면서 연락 돌리기',sub:s=>'신부 준비 끝날 때까지',todo:['부케 수령 시각 확인','사회자·축가·스냅 작가에게 도착 시각 공유','축의대 맡은 사람에게 위치·시간 다시 알려 주기','부모님 출발했는지 확인']},
+ {id:'shopOut',w:'함께',t:'헤메샵에서 출발 (샵 아웃)',sub:s=>`웨딩홀까지 ${s.t2}분`,show:s=>s.place=='shop',todo:['부케 챙기기','짐 개수 세고 나가기','웨딩홀에 도착 예정 시각 알리기']},
+ {id:'hallArr',w:'함께',t:'웨딩홀 도착',sub:s=>s.place=='shop'?'예식 2시간 전':'헤어·메이크업 시작 10분 전',todo:['도착 10분 전에 웨딩홀에 전화하기 (짐 받으러 내려와요)','신부대기실 위치 확인','혼인서약서·성혼선언문 사회자에게 전달','반지 들고 있을 사람 정하기']},
+ {id:'gHall',w:'신랑',t:'웨딩홀 도착하면 신랑이 할 일',sub:s=>'도착하자마자',todo:['예식장 도우미에게 포토테이블 가방 (검정색 큰 거) 전달','각 축의대에 식권 125장씩 전달 (파랑 위글위글 안) — 온메리지: 신부측 / 메리쥬빌레: 신랑측','신부대기실에 파랑 위글위글 가방 전달','반지 케이스 라비니움 업체에 전달 (확인되면)']},
+ {id:'room',w:'신부',t:'신부대기실 · 사진 촬영',sub:s=>`앞 예식 시작부터 · 예식 간격 ${s.gap}분`,todo:['꼭 같이 찍을 친구들 일찍 오라고 하기','스냅 작가에게 꼭 찍을 컷 알려 주기']},
+ {id:'greet',w:'신랑',t:'로비에서 하객 맞이',sub:s=>'혼주와 같이',todo:['부모님과 같이 서기','양가 가족 식권 전달 (갈색 핸드백 안)','축의대·식권 준비됐는지 보기']},
+ {id:'rehearsal',w:'함께',t:'리허설',sub:s=>'홀마다 달라서 웨딩홀에 꼭 물어보기',todo:['입장 순서·걸음 속도 맞추기','반지 교환·서약 낭독 순서 확인','사회자와 큐 사인 확인']},
+ {id:'ceremony',w:'함께',t:'예식',sub:s=>'30분',todo:['혼인서약서 챙기기','바닥 말고 앞을 보고 천천히 걷기']},
+ {id:'photo',w:'함께',t:'원판 촬영',sub:s=>'30분 · 가족 → 친척 → 친구',todo:['가족에게 10분 일찍 모이라고 말해 두기','친구 단체 사진 부를 사람 정하기']},
+ {id:'banquet',w:'함께',t:'연회장 인사',sub:s=>'1시간 정도',todo:['2부 옷으로 갈아입기','부모님과 같이 테이블 한 바퀴 돌기','먼저 가시는 하객분들께 인사하기']},
+ {id:'out',w:'함께',t:'웨딩홀에서 나서기',sub:s=>'식사 · 정산 · 짐 정리',todo:['본식 종료 후 축의금 가방·액자 회수 → 자람 누나 쀼 담당','꽃·짐·대여 물품 챙기기','끝나고 머리 감을 미용실 예약해 두기']}
+];
+const DEF={c:'12:00',date:'2026-12-20',gap:60,place:'shop',t1:30,t2:30,man:{},todos:{},custom:[],setup:false};
+let S;
+function norm(o){
+ if(!o||typeof o!='object')o=structuredClone(DEF);
+ for(const k in DEF)if(o[k]===undefined)o[k]=structuredClone(DEF[k]);
+ if(!o.todos||typeof o.todos!='object')o.todos={};
+ for(const st of STEPS)if(!Array.isArray(o.todos[st.id]))o.todos[st.id]=st.todo.map(t=>({t,d:false}));
+ if(!Array.isArray(o.custom))o.custom=[];
+ return o;
+}
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S)S=JSON.parse(JSON.stringify(SEED));
+S=norm(S);
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* 폰·PC 동기화 */
+let ref=null,ready=false,chain=Promise.resolve(),pushT=0,pend=false;
+const sync=t=>{const el=document.getElementById('sync');if(el)el.textContent=t};
+function pushNow(){if(!ref)return;const body=JSON.parse(JSON.stringify(S));chain=chain.then(()=>ref.set(body)).catch(()=>{})}
+function push(){
+ if(!ref||!ready||!canEdit)return;
+ clearTimeout(pushT);
+ pushT=setTimeout(()=>{const body=JSON.parse(JSON.stringify(S));chain=chain.then(()=>ref.set(body)).then(()=>sync('실시간으로 같은 내용을 보고 있어요')).catch(e=>sync(e&&e.code=='quota_exceeded'?'저장 공간이 가득 찼어요':'저장하지 못했어요. 잠시 뒤 다시 고쳐 주세요'))},500);
+}
+const save=()=>{S.ts=Date.now();local();push()};
+function busy(){const a=document.activeElement;return document.body.classList.contains('wz-on')&&step>0||!!(a&&a.closest&&a.closest('#list')&&(a.isContentEditable||a.tagName=='INPUT'))}
+function applyRemote(){
+ if(busy()){pend=true;return}
+ pend=false;
+ if(S.setup&&document.body.classList.contains('wz-on'))document.body.classList.remove('wz-on');
+ if(!S.setup&&!document.body.classList.contains('wz-on'))openWz(0);
+ editing=null;render();
+}
+(async()=>{
+ sync('불러오는 중이에요…');
+ try{firebase.initializeApp({apiKey:'AIzaSyD0L9n1KES3arULXvFjQzbqXhjluU4gGvw',authDomain:'wedding-timetable-1220.firebaseapp.com',projectId:'wedding-timetable-1220',storageBucket:'wedding-timetable-1220.firebasestorage.app',messagingSenderId:'248736305403',appId:'1:248736305403:web:4bc5acc7c61dfc8e53205e'});ref=firebase.firestore().collection('timetable').doc('main')}catch(e){sync('저장소에 연결하지 못했어요');return}
+ const to=setTimeout(()=>{if(!ready)sync('저장소에 아직 연결되지 않았어요. 고친 내용은 이 기기에 먼저 남아요')},10000);
+ ref.onSnapshot(snap=>{
+  if(snap.metadata.hasPendingWrites)return;
+  const fresh=!snap.metadata.fromCache;
+  if(fresh){ready=true;clearTimeout(to)}
+  if(!snap.exists){if(fresh){if(S.ts||S.setup){S.ts=S.ts||Date.now();local();ready=true;pushNow()}sync('실시간으로 같은 내용을 보고 있어요')}return}
+  const r=snap.data(),rt=+r.ts||0,lt=+S.ts||0;
+  if(rt>lt){S=norm(JSON.parse(JSON.stringify(r)));local();applyRemote()}
+  else if(lt>rt&&fresh)push();
+  if(fresh)sync('실시간으로 같은 내용을 보고 있어요');
+ },e=>{clearTimeout(to);sync('저장소에 연결하지 못했어요. 새로고침해 주세요')});
+})();
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toM=t=>{const[h,m]=(t||'0:0').split(':').map(Number);return h*60+m};
+const toT=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const ampm=t=>{const[h,m]=t.split(':').map(Number);return (h<12?'오전 ':'오후 ')+(h%12||12)+'시'+(m?' '+m+'분':'')};
+
+function calc(){
+ const C=toM(S.c),t1=+S.t1||0,t2=+S.t2||0,r={};
+ if(S.place=='shop'){r.hallArr=C-120;r.shopOut=r.hallArr-t2;r.bride=r.shopOut-180;r.shopArr=r.bride-10;r.leave=r.shopArr-t1}
+ else{r.bride=C-210;r.hallArr=r.bride-10;r.leave=r.hallArr-t1}
+ r.wake=r.leave-70;r.gHall=r.hallArr;r.groom=r.bride;r.groomWait=r.bride+60;
+ r.room=C-S.gap;r.greet=r.room+10;r.rehearsal=C-30;r.ceremony=C;r.photo=C+30;r.banquet=C+60;r.out=C+180;
+ return r;
+}
+function rows(){
+ const r=calc(),out=[];
+ for(const st of STEPS){if(st.show&&!st.show(S))continue;if(st.pre){out.push({id:st.id,w:st.w,t:st.t,sub:st.sub(S),m:-10000+st.pre,pre:true,lab:st.lab});continue}const man=S.man[st.id];out.push({id:st.id,w:st.w,t:st.t,sub:st.sub(S),m:man?toM(man):r[st.id],man:!!man})}
+ for(const c of S.custom)out.push({id:c.id,w:c.w,t:c.t,sub:'직접 추가한 칸',m:toM(c.time),man:false,custom:true});
+ return out.sort((a,b)=>a.m-b.m);
+}
+let editing=null;
+function render(){
+ const R=rows();
+ const d=S.date?new Date(S.date+'T00:00'):null;
+ $('hDate').textContent=(d&&!isNaN(d)?`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 · `:'')+'서울 천호 · '+ampm(S.c)+' 예식';
+ document.body.classList.toggle('ro',!canEdit);$('bLock').textContent=canEdit?'수정 잠그기':'수정하기';
+ const W0=R.find(x=>!x.pre);$('hWake').innerHTML=`둘이 <b>${W0?toT(W0.m):''}</b>에 일어나요`;
+ let all=0,done=0;
+ $('list').innerHTML=R.map(x=>{
+  const td=S.todos[x.id]||[];all+=td.length;done+=td.filter(i=>i.d).length;
+  const tm=x.pre?`<div class="tm pre">${x.lab||'전날'}<small>${x.lab?'':'까지'}</small></div>`:editing==x.id?`<div class="tm"><input type="time" step="300" data-tedit="${x.id}" value="${toT(x.m)}" aria-label="${esc(x.t)} 시각"></div>`
+   :`<button class="tm${x.man?' man':''}" data-time="${x.id}" aria-label="${esc(x.t)} 시각 고치기">${toT(x.m)}${x.man?'<small>직접 고침</small>':''}</button>`;
+  return `<div class="row">${tm}<div>
+   <div class="hd"><span class="chip c-${x.w}">${x.w}</span><h3 class="ti">${esc(x.t)}</h3></div>
+   ${x.sub?`<p class="sub">${esc(x.sub)}</p>`:'<div style="height:8px"></div>'}
+   <ul class="todo">${td.map((i,n)=>`<li class="${i.d?'done':''}"><input type="checkbox" data-chk="${x.id}|${n}" ${i.d?'checked':''} ${canEdit?'':'disabled'} aria-label="완료"><span class="tx" contenteditable="${canEdit}" data-tx="${x.id}|${n}">${esc(i.t)}</span><button class="del" data-del="${x.id}|${n}" aria-label="할 일 지우기">×</button></li>`).join('')}</ul>
+   <form class="add" data-add="${x.id}"><input id="add-${x.id}" placeholder="할 일 추가" aria-label="${esc(x.t)}에 할 일 추가"><button>추가</button></form>
+   ${x.man||x.custom?`<div class="rowacts">${x.man?`<button class="mini" data-auto="${x.id}">자동 계산 시각으로 되돌리기</button>`:''}${x.custom?`<button class="mini" data-rm="${x.id}">이 칸 지우기</button>`:''}</div>`:''}
+  </div></div>`}).join('');
+ $('pBar').style.width=(all?done/all*100:0)+'%';
+ $('pTxt').textContent=`할 일 ${done} / ${all} 완료`;
+ if(editing){const e=document.querySelector(`[data-tedit="${editing}"]`);if(e)e.focus()}
+}
+const commit=()=>{save();render()};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)};
+
+/* 처음 입력 단계 */
+let W,step=0;
+const H=[9,10,11,12,13,14,15,16,17,18,19,20],MI=[0,5,10,15,20,25,30,35,40,45,50,55];
+const hLabel=h=>(h<12?'오전 ':'오후 ')+(h%12||12)+'시';
+function openWz(at){
+ const c=toM(S.c);
+ W={h:S.setup?Math.floor(c/60):'',m:S.setup?c%60:'',date:S.date,gap:S.gap,place:S.place,t1:S.t1,t2:S.t2};
+ step=at;document.body.classList.add('wz-on');drawWz();
+}
+function wzTop(n){return `<div class="wz-top"><button data-wz="back">‹ 이전</button><span>${n} / 3</span></div>`}
+function drawWz(){
+ const z=$('wz');window.scrollTo(0,0);
+ if(step==0){z.className='intro';z.innerHTML=`<div class="wz-in">
+  <p class="q">결혼식 날, 몇 시에 일어나야 할까요?</p>
+  <h1>형섭 · 진선<br>당일 타임테이블</h1>
+  <p>예식 시각, 예식 간격, 이동 시간을 고르면 일어날 시각부터 웨딩홀을 나설 때까지 거꾸로 계산해요. 시간마다 해야 할 일도 같이 적어 둘 수 있어요.</p>
+  <button class="start" data-wz="go">시작하기 <span>1분이면 돼요</span></button>
+  <small>적은 내용은 이 브라우저에만 저장돼요.</small></div>`;return}
+ z.className='wz';
+ const ok=W.h!==''&&W.m!=='';const C=ok?W.h*60+W.m:0;
+ if(step==1){z.innerHTML=`<div class="wz-in">${wzTop(1)}
+  <h2>예식이<br>몇 시예요?</h2><p class="lead">이 시각에서 거꾸로 계산해요.</p>
+  <div class="box"><h3>예식 시각</h3><div class="two">
+   <select id="wH" aria-label="예식 시각 시"><option value="" disabled ${W.h===''?'selected':''}>시</option>${H.map(h=>`<option value="${h}" ${W.h===h?'selected':''}>${hLabel(h)}</option>`).join('')}</select>
+   <select id="wM" aria-label="예식 시각 분"><option value="" disabled ${W.m===''?'selected':''}>분</option>${MI.map(m=>`<option value="${m}" ${W.m===m?'selected':''}>${String(m).padStart(2,'0')}분</option>`).join('')}</select>
+  </div></div>
+  <div class="box"><h3>예식 날짜</h3><input type="date" id="wD" value="${esc(W.date)}" aria-label="예식 날짜"></div>
+  <button class="next" data-wz="next" ${ok?'':'disabled'}>다음</button>
+  ${ok?'':'<p class="hint">예식 시각을 골라 주세요.</p>'}</div>`}
+ if(step==2){const arr=C-120,room=C-W.gap;z.innerHTML=`<div class="wz-in">${wzTop(2)}
+  <h2>예식 간격은<br>몇 분이에요?</h2><p class="lead">앞 예식이 시작하고 우리 예식이 시작하기까지의 시간이에요. 견적서나 계약서에 ‘예식 간격’ 또는 ‘대관 시간’으로 적혀 있어요.</p>
+  <div class="box"><div class="seg">${[60,70,80,90,120].map(g=>`<button data-gap="${g}" aria-pressed="${W.gap==g}">${g}분</button>`).join('')}</div>
+   <div class="pv"><span>웨딩홀 도착</span><b>${toT(arr)}까지</b></div>
+   <div class="pv"><span>신부대기실 · 사진 촬영</span><b>${toT(room)}부터</b></div>
+   <p>신부대기실은 앞 예식이 시작할 때부터 쓰는 곳이 많아요. 웨딩홀 도착은 예식 2시간 전으로 잡았어요.</p></div>
+  <button class="ghost" data-wz="unsure">잘 모르겠어요 · 60분으로 할게요</button>
+  <button class="next" data-wz="next">다음</button></div>`}
+ if(step==3){const shop=W.place=='shop';z.innerHTML=`<div class="wz-in">${wzTop(3)}
+  <h2>어디서 준비하고,<br>얼마나 걸려요?</h2><p class="lead">결혼식 날 그 시각에 출발하는 걸로 지도 앱에서 찾아보세요. 주말 아침은 넉넉하게 잡는 게 좋아요.</p>
+  <div class="box"><h3>헤어 · 메이크업은 어디서 해요?</h3><div class="seg">
+   <button data-place="shop" aria-pressed="${shop}">헤메샵에서</button><button data-place="hall" aria-pressed="${!shop}">웨딩홀 안에서</button></div></div>
+  <div class="box"><h3>가는 데 걸리는 시간</h3>
+   <p class="lbl">${shop?'집 → 헤메샵':'집 → 웨딩홀'}</p>
+   <div class="stp"><button data-st="t1|-5" aria-label="5분 줄이기">−</button><input id="wT1" type="number" min="0" step="5" inputmode="numeric" value="${W.t1}" aria-label="이동 시간 분"><span>분</span><button data-st="t1|5" aria-label="5분 늘리기">+</button></div>
+   ${shop?`<p class="lbl">헤메샵 → 웨딩홀</p>
+   <div class="stp"><button data-st="t2|-5" aria-label="5분 줄이기">−</button><input id="wT2" type="number" min="0" step="5" inputmode="numeric" value="${W.t2}" aria-label="이동 시간 분"><span>분</span><button data-st="t2|5" aria-label="5분 늘리기">+</button></div>`:''}
+   <p>신랑은 신부와 같이 일어나서 같은 헤메샵에 같이 가는 걸로 잡았어요.</p></div>
+  <button class="next" data-wz="done">타임테이블 보기</button></div>`}
+}
+const wz=$('wz');
+wz.addEventListener('change',e=>{
+ const id=e.target.id;
+ if(id=='wH'){W.h=+e.target.value;drawWz()}
+ if(id=='wM'){W.m=+e.target.value;drawWz()}
+ if(id=='wD')W.date=e.target.value;
+ if(id=='wT1')W.t1=Math.max(0,+e.target.value||0);
+ if(id=='wT2')W.t2=Math.max(0,+e.target.value||0);
+});
+wz.addEventListener('click',e=>{
+ const b=e.target.closest('[data-wz],[data-gap],[data-place],[data-st]');if(!b)return;
+ if(b.dataset.gap){W.gap=+b.dataset.gap;drawWz();return}
+ if(b.dataset.place){W.place=b.dataset.place;drawWz();return}
+ if(b.dataset.st){const[k,d]=b.dataset.st.split('|');W[k]=Math.max(0,(+W[k]||0)+ +d);$(k=='t1'?'wT1':'wT2').value=W[k];return}
+ const a=b.dataset.wz;
+ if(a=='go'){step=1;drawWz()}
+ else if(a=='back'){if(step==1&&S.setup){document.body.classList.remove('wz-on');render()}else{step--;drawWz()}}
+ else if(a=='next'){step++;drawWz()}
+ else if(a=='unsure'){W.gap=60;step=3;drawWz()}
+ else if(a=='done'){
+  if(S.setup&&(toM(S.c)!=W.h*60+W.m||S.gap!=W.gap||S.place!=W.place))S.man={};
+  Object.assign(S,{c:toT(W.h*60+W.m),date:W.date,gap:W.gap,place:W.place,t1:W.t1,t2:W.t2,setup:true});
+  document.body.classList.remove('wz-on');commit();window.scrollTo(0,0)}
+});
+$('bSet').onclick=()=>openWz(1);
+$('bLock').onclick=()=>{if(canEdit){canEdit=false;try{localStorage.removeItem('wtt-edit')}catch(e){}render()}else{const f=$('lockF');f.hidden=!f.hidden;if(!f.hidden)$('lockI').focus()}};
+$('lockF').onsubmit=e=>{e.preventDefault();if($('lockI').value===PASS){canEdit=true;try{localStorage.setItem('wtt-edit','1')}catch(e){}$('lockF').hidden=true;$('lockI').value='';render();toast('이제 수정할 수 있어요')}else toast('비밀번호가 달라요')};
+
+const L=$('list');
+L.addEventListener('click',e=>{
+ const t=e.target.closest('[data-time],[data-del],[data-auto],[data-rm]');if(!t)return;
+ if(t.dataset.time){if(canEdit){editing=t.dataset.time;render()}}
+ else if(t.dataset.del){const[id,n]=t.dataset.del.split('|');S.todos[id].splice(+n,1);commit()}
+ else if(t.dataset.auto){delete S.man[t.dataset.auto];commit()}
+ else if(t.dataset.rm){const id=t.dataset.rm;S.custom=S.custom.filter(c=>c.id!=id);delete S.todos[id];commit()}
+});
+L.addEventListener('change',e=>{
+ const c=e.target.dataset.chk;if(c){const[id,n]=c.split('|');S.todos[id][+n].d=e.target.checked;commit()}
+ const te=e.target.dataset.tedit;if(te&&e.target.value){const cu=S.custom.find(x=>x.id==te);if(cu)cu.time=e.target.value;else S.man[te]=e.target.value;editing=null;commit()}
+});
+L.addEventListener('focusout',e=>{
+ if(pend)setTimeout(()=>{if(pend&&!busy())applyRemote()},200);
+ const te=e.target.dataset&&e.target.dataset.tedit;if(te){setTimeout(()=>{if(editing==te){editing=null;render()}},150)}
+ const x=e.target.dataset&&e.target.dataset.tx;if(x){const[id,n]=x.split('|');const v=e.target.textContent.trim();if(!v){S.todos[id].splice(+n,1);commit()}else if(v!=S.todos[id][+n].t){S.todos[id][+n].t=v;save()}}
+});
+L.addEventListener('keydown',e=>{if(e.target.dataset.tx&&e.key=='Enter'){e.preventDefault();e.target.blur()}if(e.target.dataset.tedit&&e.key=='Escape'){editing=null;render()}});
+L.addEventListener('submit',e=>{e.preventDefault();const id=e.target.dataset.add,inp=e.target.querySelector('input'),v=inp.value.trim();if(!v)return;(S.todos[id]=S.todos[id]||[]).push({t:v,d:false});commit();const n=$('add-'+id);if(n)n.focus()});
+
+$('nAdd').onclick=()=>{const t=$('nT').value,ti=$('nTi').value.trim();if(!t||!ti){toast('시각과 칸 이름을 적어 주세요');return}const id='c'+Date.now();S.custom.push({id,time:t,w:$('nW').value,t:ti});S.todos[id]=[];$('nTi').value='';commit();toast('칸을 추가했어요')};
+
+$('bCopy').onclick=async()=>{
+ const R=rows();let s=`[결혼식 당일 타임테이블] ${$('hDate').textContent}\n`;
+ for(const x of R){s+=`\n${x.pre?(x.lab||'전날까지'):toT(x.m)} ${x.t} (${x.w})\n`;for(const i of S.todos[x.id]||[])s+=` ${i.d?'☑':'☐'} ${i.t}\n`}
+ try{await navigator.clipboard.writeText(s);toast('복사했어요. 카톡에 붙여 넣으면 돼요')}catch(e){toast('복사가 막혀 있어요')}
+};
+let armed=0;
+$('bReset').onclick=e=>{if(Date.now()-armed<3000){S=structuredClone(DEF);for(const st of STEPS)S.todos[st.id]=st.todo.map(t=>({t,d:false}));editing=null;save();e.target.textContent='처음 상태로 되돌리기';armed=0;openWz(0)}else{armed=Date.now();e.target.textContent='한 번 더 누르면 되돌려요';setTimeout(()=>{e.target.textContent='처음 상태로 되돌리기'},3000)}};
+
+if(S.setup)render();else{render();openWz(0)}
+}
+</script>
+</body>
+</html>
