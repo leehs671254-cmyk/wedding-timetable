@@ -35,7 +35,7 @@ button{cursor:pointer}
 #bReset{display:none!important}
 body.ro .add,body.ro .del,body.ro .rowacts,body.ro .newstep,body.ro #bSet,body.ro #bReset{display:none!important}
 body.ro .tm{cursor:default}body.ro .todo input:disabled{opacity:1;cursor:default}
-.lock{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.lock input{font-size:16px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;min-height:44px;width:140px}.lock input::placeholder{color:rgba(255,255,255,.7)}
+.lock[hidden]{display:none}.lock{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.lock input{font-size:16px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;min-height:44px;width:140px}.lock input::placeholder{color:rgba(255,255,255,.7)}
 .hero .acts{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
 .hero .acts button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:10px 14px;min-height:44px;font-size:14px;font-weight:500}
 .hero .acts button:hover{background:rgba(255,255,255,.24)}
@@ -135,7 +135,7 @@ body:not(.wz-on) #wz{display:none}
 </style>
 <main class="tl">
   <div class="wrap">
-    <p class="temp">칸의 시각을 누르면 그 칸만 따로 고칠 수 있어요. 적은 내용은 이 브라우저에만 저장돼요.</p>
+    <p class="temp">링크를 연 사람 모두에게 같은 내용이 실시간으로 보여요. 고치려면 위의 수정하기를 눌러 비밀번호를 넣어 주세요.</p>
     <div id="list"></div>
     <div class="newstep">
       <h2>칸 추가하기</h2>
